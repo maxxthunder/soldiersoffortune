@@ -2,6 +2,11 @@
 
 Changes to the [password generator](https://maxxthunder.github.io/soldiersoffortune/). The version is shown at the bottom of the page.
 
+## 1.4.1 (2026-12-05)
+- A wrong address under the site leads back to the generator instead of GitHub's error page.
+- The offline copy no longer gets replaced by an error page after visiting a wrong address.
+- A sitemap for search engines.
+
 ## 1.4.0 (2026-11-12)
 - Game Genie codes for the Super Nintendo. A folded section under the players has tick boxes for infinite lives, stronger food, special powers, cheaper shop prices, and each party member's starting power and health. It lists the codes to enter, up to the Game Genie's limit of 5.
 

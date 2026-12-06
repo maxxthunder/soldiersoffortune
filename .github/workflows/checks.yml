@@ -42,11 +42,11 @@ jobs:
         run: |
           mkdir "$RUNNER_TEMP/site"
           cp tools/sof_password_generator.html "$RUNNER_TEMP/site/index.html"
-          cp tools/sw.js tools/manifest.webmanifest tools/icon-192.png tools/icon-512.png "$RUNNER_TEMP/site/"
+          cp tools/sw.js tools/manifest.webmanifest tools/icon-192.png tools/icon-512.png tools/404.html tools/sitemap.xml "$RUNNER_TEMP/site/"
           git fetch --depth=1 origin gh-pages
           git checkout gh-pages
           cp "$RUNNER_TEMP"/site/* .
-          git add index.html sw.js manifest.webmanifest icon-192.png icon-512.png
+          git add index.html sw.js manifest.webmanifest icon-192.png icon-512.png 404.html sitemap.xml
           if git diff --cached --quiet; then echo "gh-pages is already up to date"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
