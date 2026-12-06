@@ -6,8 +6,10 @@ self.addEventListener("fetch", e => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || !(url.origin === location.origin || /^fonts\.g/.test(url.host))) return;
   e.respondWith(fetch(e.request).then(r => {
-    const copy = r.clone();
-    caches.open(CACHE).then(c => c.put(e.request.mode === "navigate" ? "./" : e.request, copy));
+    if (r.ok || r.type === "opaque") {  // never save a not-found page over the generator
+      const copy = r.clone();
+      caches.open(CACHE).then(c => c.put(e.request.mode === "navigate" ? "./" : e.request, copy));
+    }
     return r;
   }).catch(() => caches.match(e.request.mode === "navigate" ? "./" : e.request)));
 });
